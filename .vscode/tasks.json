@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build & Run Rumah Sakit MLL (g++)",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-Wall",
+        "-std=c++11",
+        "-static",
+        "-static-libgcc",
+        "-static-libstdc++",
+        "${workspaceFolder}/Code/main.cpp",
+        "${workspaceFolder}/Code/mll.cpp",
+        "-o",
+        "${workspaceFolder}/Code/run_rumahsakit.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

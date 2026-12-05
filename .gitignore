@@ -1,0 +1,23 @@
+# Build outputs & binaries
+*.exe
+*.out
+*.o
+*.obj
+Code/bin/
+Code/obj/
+
+# Code::Blocks user state files
+*.depend
+*.layout
+*.bmarks
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS & Python artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
