@@ -54,19 +54,23 @@ Panduan ini disiapkan sebagai pegangan presentasi dan tanya-jawab demo untuk kel
 
 ### Bagian 2 — Perencanaan Multi Linked List (Aturan & Fitur)
 
-**Poin yang dijelaskan:**
+**Poin yang dijelaskan (beserta lokasi kodingan untuk ditunjukkan saat presentasi):**
 1. **Ketentuan Data Minimal & Seed Data:**
    * Syarat panduan minimal **3 Parent & 5 Child**. Program kami langsung memuat **4 Dokter (`DR-01` s.d. `DR-04`) dan 8 Pasien (`PS-01` s.d. `PS-08`)** lewat fungsi `seedData(rs)` saat pertama dijalankan.
+   * *Lokasi di kode*: [`Code/mll.cpp` baris 352–379](Code/mll.cpp#L352-L379) (dipanggil di [`Code/main.cpp` baris 16](Code/main.cpp#L16)).
 2. **Operasi Wajib yang Direncanakan:**
-   * **Parent (Dokter)**: `createParent()`, `insertParent()` (validasi ID dokter unik), `deleteParent()`, `findParent()`, `printParent()`.
-   * **Child (Pasien)**: `createChild()`, `insertChild()`, `deleteChild()`, `findChild()`, `printChild()`.
-   * **Traversal Lengkap**: `printAll()` untuk mencetak seluruh dokter beserta daftar pasiennya.
+   * **Parent (Dokter)**: `createParent()` ([`mll.cpp` L8–14](Code/mll.cpp#L8-L14)), `insertParent()` dengan validasi ID dokter unik ([`mll.cpp` L27–43](Code/mll.cpp#L27-L43)), `deleteParent()` ([`mll.cpp` L45–75](Code/mll.cpp#L45-L75)), `findParent()` ([`mll.cpp` L16–25](Code/mll.cpp#L16-L25)), `printParent()` ([`mll.cpp` L77–98](Code/mll.cpp#L77-L98)).
+   * **Child (Pasien)**: `createChild()` ([`mll.cpp` L100–105](Code/mll.cpp#L100-L105)), `insertChild()` ([`mll.cpp` L132–151](Code/mll.cpp#L132-L151)), `deleteChild()` ([`mll.cpp` L153–178](Code/mll.cpp#L153-L178)), `findChild()` ([`mll.cpp` L107–118](Code/mll.cpp#L107-L118)), `printChild()` ([`mll.cpp` L180–209](Code/mll.cpp#L180-L209)).
+   * **Traversal Lengkap**: `printAll()` untuk mencetak seluruh dokter beserta daftar pasiennya ([`mll.cpp` L211–227](Code/mll.cpp#L211-L227)).
 3. **Proteksi Memori (Anti Memory Leak):**
    * Saat `deleteParent()` dijalankan untuk menghapus dokter, semua node child (`firstPasien`) di bawah dokter tersebut **dihapus dan di-`delete` satu per satu terlebih dahulu** sebelum node dokternya di-`delete`.
+   * *Lokasi di kode*: [`Code/mll.cpp` baris 59–74](Code/mll.cpp#L59-L74) (loop `while (pChild != nullptr)` sebelum `delete curr;`).
 4. **Fitur Tambahan (Nilai Kreatif):**
-   * **Antrean Prioritas (`Darurat` vs `Normal`)** & **Batas Kuota Dokter (`kuotaMaks`)**.
-   * **Rujuk / Transfer Pasien (`transferPasien`)**: memindahkan pointer node pasien langsung dari dokter asal ke dokter tujuan tanpa bikin node baru.
-   * **Pencarian Global (`findPasienGlobal`)**, **Filter Darurat (`filterPasienDarurat`)**, dan **Statistik Rumah Sakit (`showStatistik`)**.
+   * **Antrean Prioritas (`Darurat` vs `Normal`) & Batas Kuota Dokter (`kuotaMaks`)**: [`Code/mll.cpp` baris 132–151](Code/mll.cpp#L132-L151) (`insertChild` + `countChild`).
+   * **Rujuk / Transfer Pasien (`transferPasien`)**: memindahkan pointer node pasien langsung dari dokter asal ke dokter tujuan tanpa bikin node baru ([`Code/mll.cpp` baris 243–275](Code/mll.cpp#L243-L275)).
+   * **Pencarian Global (`findPasienGlobal`)**: [`Code/mll.cpp` baris 229–241](Code/mll.cpp#L229-L241).
+   * **Filter Darurat (`filterPasienDarurat`)**: [`Code/mll.cpp` baris 277–299](Code/mll.cpp#L277-L299).
+   * **Statistik Rumah Sakit (`showStatistik`)**: [`Code/mll.cpp` baris 301–350](Code/mll.cpp#L301-L350).
 
 > **Contoh Kalimat Presentasi:**
 > *"Dalam perencanaan Multi Linked List ini, kami memastikan semua operasi wajib Parent dan Child terpenuhi, plus kami jaga manajemen memorinya: kalau sebuah dokter dihapus lewat `deleteParent`, seluruh child pasiennya ikut didealokasi dulu supaya tidak terjadi memory leak. Selain itu kami tambah fitur kuota dokter, prioritas pasien darurat, rujuk antar dokter, pencarian global, dan statistik rumah sakit."*
